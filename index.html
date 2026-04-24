@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NeuroFlex - Juego de agilidad mental con múltiples desafíos para entrenar tu cerebro. Apto para todas las edades.">
+  <title>NeuroFlex — Entrena tu Mente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Animated background particles -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Main App Container -->
+  <div id="app">
+
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="homeScreen" class="screen active">
+      <div class="home-content">
+        <div class="logo-container">
+          <div class="logo-icon">
+            <svg viewBox="0 0 80 80" fill="none">
+              <defs>
+                <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#6C63FF"/>
+                  <stop offset="100%" style="stop-color:#3CDFFF"/>
+                </linearGradient>
+              </defs>
+              <path d="M40 8C22.33 8 8 22.33 8 40s14.33 32 32 32 32-14.33 32-32S57.67 8 40 8zm0 6c14.36 0 26 11.64 26 26S54.36 66 40 66 14 54.36 14 40 25.64 14 40 14z" fill="url(#logoGrad)" opacity="0.3"/>
+              <path d="M40 18c-12.15 0-22 9.85-22 22s9.85 22 22 22 22-9.85 22-22-9.85-22-22-22zm-4 10h8v6h-8v-6zm-6 10h20v4H30v-4zm2 8h16v6H32v-6z" fill="url(#logoGrad)"/>
+              <circle cx="28" cy="32" r="3" fill="#6C63FF" class="pulse-dot"/>
+              <circle cx="52" cy="32" r="3" fill="#3CDFFF" class="pulse-dot"/>
+              <circle cx="40" cy="52" r="3" fill="#A78BFA" class="pulse-dot"/>
+            </svg>
+          </div>
+          <h1 class="app-title">NeuroFlex</h1>
+          <p class="app-subtitle">Entrena tu mente, desafía tus límites</p>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-value" id="totalScore">0</span>
+            <span class="stat-label">Puntos totales</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value" id="bestStreak">0</span>
+            <span class="stat-label">Mejor racha</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value" id="gamesPlayed">0</span>
+            <span class="stat-label">Partidas</span>
+          </div>
+        </div>
+
+        <div class="game-grid">
+          <button class="game-card" id="cardStroop" onclick="startGame('stroop')">
+            <div class="card-icon stroop-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="6" y="6" width="36" height="36" rx="8" fill="currentColor" opacity="0.15"/>
+                <text x="24" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">Aa</text>
+              </svg>
+            </div>
+            <h3>Colores & Palabras</h3>
+            <p>Test Stroop: ¿De qué color es la palabra?</p>
+            <span class="card-badge">Atención</span>
+          </button>
+
+          <button class="game-card" id="cardMemory" onclick="startGame('memory')">
+            <div class="card-icon memory-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="4" y="4" width="16" height="16" rx="4" fill="currentColor" opacity="0.3"/>
+                <rect x="28" y="4" width="16" height="16" rx="4" fill="currentColor" opacity="0.5"/>
+                <rect x="4" y="28" width="16" height="16" rx="4" fill="currentColor" opacity="0.5"/>
+                <rect x="28" y="28" width="16" height="16" rx="4" fill="currentColor" opacity="0.15"/>
+              </svg>
+            </div>
+            <h3>Secuencia Visual</h3>
+            <p>Memoriza y repite la secuencia de patrones</p>
+            <span class="card-badge">Memoria</span>
+          </button>
+
+          <button class="game-card" id="cardMath" onclick="startGame('math')">
+            <div class="card-icon math-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="20" fill="currentColor" opacity="0.15"/>
+                <text x="24" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">±</text>
+              </svg>
+            </div>
+            <h3>Cálculo Rápido</h3>
+            <p>Resuelve operaciones matemáticas a contrarreloj</p>
+            <span class="card-badge">Velocidad</span>
+          </button>
+
+          <button class="game-card" id="cardReaction" onclick="startGame('reaction')">
+            <div class="card-icon reaction-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <polygon points="24,4 30,18 44,20 34,30 36,44 24,38 12,44 14,30 4,20 18,18" fill="currentColor" opacity="0.2"/>
+                <circle cx="24" cy="24" r="6" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>Reflejos</h3>
+            <p>Pon a prueba tu tiempo de reacción</p>
+            <span class="card-badge">Reflejos</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAME SCREEN ==================== -->
+    <section id="gameScreen" class="screen">
+      <header class="game-header">
+        <button class="btn-back" id="btnBack" onclick="goHome()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <div class="game-info">
+          <h2 id="gameTitle"></h2>
+          <div class="game-meta">
+            <span class="meta-item" id="metaLevel">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l2 5h5l-4 3 1.5 5L8 11l-4.5 3L5 9 1 6h5z"/></svg>
+              Nivel 1
+            </span>
+            <span class="meta-item" id="metaScore">
+              <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6"/></svg>
+              0 pts
+            </span>
+          </div>
+        </div>
+        <div class="timer-container">
+          <svg class="timer-svg" viewBox="0 0 60 60">
+            <circle class="timer-bg" cx="30" cy="30" r="26"/>
+            <circle class="timer-progress" id="timerCircle" cx="30" cy="30" r="26"/>
+          </svg>
+          <span class="timer-text" id="timerText">30</span>
+        </div>
+      </header>
+
+      <div class="game-body">
+        <!-- Stroop Game -->
+        <div id="stroopGame" class="game-content hidden">
+          <div class="stroop-instruction">¿De qué <strong>color</strong> está escrita la palabra?</div>
+          <div class="stroop-word" id="stroopWord">ROJO</div>
+          <div class="stroop-options" id="stroopOptions"></div>
+          <div class="feedback-indicator" id="stroopFeedback"></div>
+        </div>
+
+        <!-- Memory Game -->
+        <div id="memoryGame" class="game-content hidden">
+          <div class="memory-instruction" id="memoryInstruction">Observa la secuencia...</div>
+          <div class="memory-grid" id="memoryGrid"></div>
+          <div class="feedback-indicator" id="memoryFeedback"></div>
+        </div>
+
+        <!-- Math Game -->
+        <div id="mathGame" class="game-content hidden">
+          <div class="math-problem" id="mathProblem">12 + 7 = ?</div>
+          <div class="math-options" id="mathOptions"></div>
+          <div class="feedback-indicator" id="mathFeedback"></div>
+        </div>
+
+        <!-- Reaction Game -->
+        <div id="reactionGame" class="game-content hidden">
+          <div class="reaction-area" id="reactionArea" onclick="handleReactionClick()">
+            <div class="reaction-message" id="reactionMessage">Toca cuando cambie de color</div>
+            <div class="reaction-time" id="reactionTime"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Streak indicator -->
+      <div class="streak-bar" id="streakBar">
+        <div class="streak-flames">🔥</div>
+        <span id="streakCount">0</span> racha
+      </div>
+    </section>
+
+    <!-- ==================== RESULTS SCREEN ==================== -->
+    <section id="resultsScreen" class="screen">
+      <div class="results-content">
+        <div class="results-icon" id="resultsIcon">🏆</div>
+        <h2 class="results-title" id="resultsTitle">¡Excelente!</h2>
+        <p class="results-subtitle" id="resultsSubtitle">Has completado el desafío</p>
+
+        <div class="results-stats">
+          <div class="result-stat">
+            <span class="result-stat-value" id="resultScore">0</span>
+            <span class="result-stat-label">Puntos</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat-value" id="resultAccuracy">0%</span>
+            <span class="result-stat-label">Precisión</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat-value" id="resultStreak">0</span>
+            <span class="result-stat-label">Mejor racha</span>
+          </div>
+        </div>
+
+        <div class="results-bar-chart" id="resultsChart"></div>
+
+        <div class="results-actions">
+          <button class="btn-primary" id="btnPlayAgain" onclick="replayGame()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 4v6h6M23 20v-6h-6"/>
+              <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+            </svg>
+            Jugar de nuevo
+          </button>
+          <button class="btn-secondary" onclick="goHome()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            Menú principal
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="particles.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
